@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --text: #1e293b; /* slate-900 */
+  --bg: #f3f3f5;;   
+  --card: #ffffff;
+  --primary:#000;
+}
+
+.dark {
+  --text: #f3f3f5; 
+  --bg: #000;   /* slate-900 */
+  --card:  #171717;
+    --primary:#000;
+
+}
+
+
+/* Beam background layers */
+.beam-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.25;
+}
+
+.beam {
+  height: 250%;
+  background: linear-gradient(180deg, rgba(108,92,231,0.25), rgba(0,191,166,0.12));
+  transform: skewY(-10deg);
+  filter: blur(40px);
+  animation: beam 10s linear infinite;
+}
+
+/* subtle outline-only text effect */
+.text-outline {
+  -webkit-text-stroke: 1px transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+/* typing caret */
+.typing-caret::after {
+  content: '|';
+  animation: blink 1s steps(2, start) infinite;
+  margin-left: 4px;
+}
+
+@keyframes blink {
+  50% { opacity: 0 }
+}
+
+/* small animations for card wiggle */
+@keyframes wiggle {
+  0% { transform: translateX(0) rotate(0) }
+  25% { transform: translateX(-3px) rotate(-1deg) }
+  75% { transform: translateX(3px) rotate(1deg) }
+  100% { transform: translateX(0) rotate(0) }
+}
+
+.wiggle { animation: wiggle 750ms ease-in-out; }
+
+
