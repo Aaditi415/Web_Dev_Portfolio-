@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useScrollDirection } from "../hooks/useScrollDirection";
+
 
 // Individual FAQ component
 export function FAQ({ question, children, isOpen, onClick }) {
@@ -88,6 +90,8 @@ export default function FAQSection() {
   ]
 // State to track which FAQ is open
   const [openIndex, setOpenIndex] = useState(null);
+  const scrollDir = useScrollDirection();
+
 
   const container = {
     hidden: {},
@@ -100,51 +104,58 @@ export default function FAQSection() {
   };
 
   return (
-    <section id="faqs" className="py-12 bg-animated">
-      <motion.div initial={{opacity:0, y:12}} animate={{opacity:1, y:0}} transition={{delay:0.15}} className="text-base text-center">
-        <span className="relative inline-block rounded-full p-[2px] bg-gradient-to-r from-indigo-500 to-purple-500 mb-4">
-          <span className="block rounded-full px-5 py-2 bg-[color:var(--bg)] text-[color:var(--text)]">
-            FAQs
-          </span>
-        </span>  
-      </motion.div>
-      {/* Heading */}
+    <motion.div
+      initial={{ opacity: 0, y: scrollDir === "down" ? 100 : -100 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, amount: 0.2 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
+      <section id="faqs" className="py-12 bg-animated">
+        <motion.div initial={{opacity:0, y:12}} animate={{opacity:1, y:0}} transition={{delay:0.15}} className="text-base text-center">
+          <span className="relative inline-block rounded-full p-[2px] bg-gradient-to-r from-indigo-500 to-purple-500 mb-4">
+            <span className="block rounded-full px-5 py-2 bg-[color:var(--bg)] text-[color:var(--text)]">
+              FAQs
+            </span>
+          </span>  
+        </motion.div>
+        {/* Heading */}
 
-      <motion.h2
-        variants={item}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        className="text-4xl md:text-5xl font-extrabold text-center text-[color:var(--text)]"
-      >
-        In Case You’re Wondering
+        <motion.h2
+          variants={item}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className="text-4xl md:text-5xl font-extrabold text-center text-[color:var(--text)]"
+        >
+          In Case You’re Wondering
+          <motion.div
+            initial={{ width: 0 }}
+            whileInView={{ width: "5rem" }}
+            transition={{ duration: 0.6 }}
+            className="h-1 bg-gradient-to-r from-indigo-400 to-purple-500 mt-3 rounded-full mx-auto"
+          />
+        </motion.h2>
+
+        {/* FAQ Items */}
         <motion.div
-          initial={{ width: 0 }}
-          whileInView={{ width: "5rem" }}
-          transition={{ duration: 0.6 }}
-          className="h-1 bg-gradient-to-r from-indigo-400 to-purple-500 mt-3 rounded-full mx-auto"
-        />
-      </motion.h2>
-
-      {/* FAQ Items */}
-      <motion.div
-        variants={container}
-        initial="hidden"
-        whileInView="show"
-        className="mt-8 space-y-4 max-w-2xl mx-auto"
-      >
-        {faqs.map((faq, idx) => (
-          <motion.div key={idx} variants={item}>
-            <FAQ
-              question={faq.question}
-              isOpen={openIndex === idx}
-              onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-            >
-              {faq.answer}
-            </FAQ>
-          </motion.div>
-        ))}
-      </motion.div>
-    </section>
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          className="mt-8 space-y-4 max-w-2xl mx-auto"
+        >
+          {faqs.map((faq, idx) => (
+            <motion.div key={idx} variants={item}>
+              <FAQ
+                question={faq.question}
+                isOpen={openIndex === idx}
+                onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
+              >
+                {faq.answer}
+              </FAQ>
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
+    </motion.div>
   );
 }

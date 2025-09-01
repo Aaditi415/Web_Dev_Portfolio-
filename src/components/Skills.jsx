@@ -12,6 +12,7 @@ import {
   SiPhp,
 } from "react-icons/si";
 import { FiSearch } from "react-icons/fi";
+import { useScrollDirection } from "../hooks/useScrollDirection";
 
 export default function Skills({ activeCells }) {
   const skills = [
@@ -32,8 +33,16 @@ export default function Skills({ activeCells }) {
   hidden: { opacity: 0, y: 20 },
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };
+ const scrollDir = useScrollDirection();
+
 
   return (
+    <motion.div
+      initial={{ opacity: 0, y: scrollDir === "down" ? 100 : -100 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, amount: 0.2 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
     <section id="skills" className="py-12 text-center">
       <motion.div initial={{opacity:0, y:12}} animate={{opacity:1, y:0}} transition={{delay:0.15}} className="text-base text-center">
         <span className="relative inline-block rounded-full p-[2px] bg-gradient-to-r from-indigo-500 to-purple-500 mb-4">
@@ -75,5 +84,6 @@ export default function Skills({ activeCells }) {
 
      
     </section>
+    </motion.div>
   );
 }

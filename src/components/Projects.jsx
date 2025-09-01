@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { FiGithub } from "react-icons/fi";
 import { useState } from "react";
+import { useScrollDirection } from "../hooks/useScrollDirection";
 
 function WobbleCard({ children }) {
   const [isHovering, setIsHovering] = useState(false);
@@ -70,74 +71,83 @@ export default function Projects({ projects }) {
     hidden: { opacity: 0, y: 20 },
     show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
   };
+  const scrollDir = useScrollDirection();
+
 
   return (
-    <section id="projects" className="py-6 relative text-center">
-      <motion.span initial={{opacity:0, y:12}} animate={{opacity:1, y:0}} transition={{delay:0.15}} className="text-base">
-          <span className="relative inline-block rounded-full p-[2px] bg-gradient-to-r from-indigo-500 to-purple-500 mb-4">
-            <span className="block rounded-full px-5 py-2 bg-[color:var(--bg)] text-[color:var(--text)]">
-             Projects
-            </span>
-          </span>  
-        </motion.span>
-      <motion.h2
-        variants={item}
-        className="text-4xl md:text-5xl font-extrabold block  text-center"
-      >
-        Things I’ve Built
-        <motion.div
-          initial={{ width: 0 }}
-          whileInView={{ width: "5rem" }}
-          transition={{ duration: 0.6 }}
-          className="h-1 bg-gradient-to-r from-indigo-400 to-purple-500 mt-3 rounded-full mx-auto"
-        />
-      </motion.h2>
+    <motion.div
+      initial={{ opacity: 0, y: scrollDir === "down" ? 100 : -100 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, amount: 0.2 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
+      <section id="projects" className="py-12 relative text-center">
+        <motion.span initial={{opacity:0, y:12}} animate={{opacity:1, y:0}} transition={{delay:0.15}} className="text-base">
+            <span className="relative inline-block rounded-full p-[2px] bg-gradient-to-r from-indigo-500 to-purple-500 mb-4">
+              <span className="block rounded-full px-5 py-2 bg-[color:var(--bg)] text-[color:var(--text)]">
+              Projects
+              </span>
+            </span>  
+          </motion.span>
+        <motion.h2
+          variants={item}
+          className="text-4xl md:text-5xl font-extrabold block  text-center"
+        >
+          Things I’ve Built
+          <motion.div
+            initial={{ width: 0 }}
+            whileInView={{ width: "5rem" }}
+            transition={{ duration: 0.6 }}
+            className="h-1 bg-gradient-to-r from-indigo-400 to-purple-500 mt-3 rounded-full mx-auto"
+          />
+        </motion.h2>
 
-      {/* First row (3 cards) */}
-      <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-        {projects.slice(0, 3).map((p) => (
-          <WobbleCard key={p.id}>
-            <div
-              className={`h-40 rounded-md bg-gradient-to-br ${p.color} bg-opacity-80 flex items-end p-4 text-white`}
-            >
-              <div className="font-bold">{p.title}</div>
-            </div>
-            <div className="mt-4">
-              <h3 className="font-semibold">{p.title}</h3>
-              <p className="text-sm mt-2 text-[color:var(--text)]">{p.desc}</p>
-              <a
-                className="inline-flex items-center  gap-2 mt-3 text-sm"
-                href="#"
+        {/* First row (3 cards) */}
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+          {projects.slice(0, 3).map((p) => (
+            <WobbleCard key={p.id}>
+              <div
+                className={`h-40 rounded-md bg-gradient-to-br ${p.color} bg-opacity-80 flex items-end p-4 text-white`}
               >
-                <FiGithub /> View on GitHub
-              </a>
-            </div>
-          </WobbleCard>
-        ))}
-      </div>
+                <div className="font-bold">{p.title}</div>
+              </div>
+              <div className="mt-4">
+                <h3 className="font-semibold">{p.title}</h3>
+                <p className="text-sm mt-2 text-[color:var(--text)]">{p.desc}</p>
+                <a
+                  className="inline-flex items-center  gap-2 mt-3 text-sm"
+                  href="#"
+                >
+                  <FiGithub /> View on GitHub
+                </a>
+              </div>
+            </WobbleCard>
+          ))}
+        </div>
 
-      {/* Second row (2 cards) */}
-      <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
-        {projects.slice(3).map((p) => (
-          <WobbleCard key={p.id}>
-            <div
-              className={`h-40 rounded-md bg-gradient-to-br ${p.color} bg-opacity-80 flex items-end p-4 text-white`}
-            >
-              <div className="font-bold">{p.title}</div>
-            </div>
-            <div className="mt-4">
-              <h3 className="font-semibold">{p.title}</h3>
-              <p className="text-sm mt-2 text-[color:var(--text)]">{p.desc}</p>
-              <a
-                className="inline-flex items-center gap-2 mt-3 text-sm"
-                href="#"
+        {/* Second row (2 cards) */}
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+          {projects.slice(3).map((p) => (
+            <WobbleCard key={p.id}>
+              <div
+                className={`h-40 rounded-md bg-gradient-to-br ${p.color} bg-opacity-80 flex items-end p-4 text-white`}
               >
-                <FiGithub /> View on GitHub
-              </a>
-            </div>
-          </WobbleCard>
-        ))}
-      </div>
-    </section>
+                <div className="font-bold">{p.title}</div>
+              </div>
+              <div className="mt-4">
+                <h3 className="font-semibold">{p.title}</h3>
+                <p className="text-sm mt-2 text-[color:var(--text)]">{p.desc}</p>
+                <a
+                  className="inline-flex items-center gap-2 mt-3 text-sm"
+                  href="#"
+                >
+                  <FiGithub /> View on GitHub
+                </a>
+              </div>
+            </WobbleCard>
+          ))}
+        </div>
+      </section>
+    </motion.div>
   );
 }
